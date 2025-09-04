@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Обратный отсчёт</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #0d0d0d;
+      font-family: Arial, sans-serif;
+      color: #00ffcc;
+    }
+    .countdown {
+      background: rgba(20, 20, 20, 0.9);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 25px #00ffcc;
+      text-align: center;
+    }
+    .countdown h1 {
+      font-size: 26px;
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px #00ffcc, 0 0 20px #00ffcc;
+    }
+    .time {
+      font-size: 38px;
+      font-weight: bold;
+      margin-top: 10px;
+      text-shadow: 0 0 15px #00ffcc, 0 0 30px #00ffcc, 0 0 45px #00ffcc;
+    }
+    .now {
+      font-size: 20px;
+      margin-top: 15px;
+      color: #66ffe0;
+      text-shadow: 0 0 10px #00ffcc;
+    }
+  </style>
+</head>
+<body>
+  <div class="countdown">
+    <h1>До 14 декабря 2025, 07:00 (МСК) осталось:</h1>
+    <div class="time" id="timer">Загрузка...</div>
+    <div class="now" id="moscowTime">Московское время: --:--:--</div>
+  </div>
+
+  <script>
+    function updateTimer() {
+      // Целевая дата в МСК
+      const targetDate = new Date("2025-12-14T04:00:00Z"); // (07:00 МСК = 04:00 UTC)
+
+      const now = new Date();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.getElementById("timer").textContent = "Ура мой др!";
+        clearInterval(timerInterval);
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById("timer").textContent =
+        `${days} дн. ${hours} ч. ${minutes} мин. ${seconds} сек.`;
+
+      // Показываем текущее московское время (UTC+3)
+      const moscowNow = new Date(now.toLocaleString("en-US", { timeZone: "Europe/Moscow" }));
+      const hh = String(moscowNow.getHours()).padStart(2, '0');
+      const mm = String(moscowNow.getMinutes()).padStart(2, '0');
+      const ss = String(moscowNow.getSeconds()).padStart(2, '0');
+
+      document.getElementById("moscowTime").textContent =
+        `Московское время: ${hh}:${mm}:${ss}`;
+    }
+
+    updateTimer();
+    const timerInterval = setInterval(updateTimer, 1000);
+  </script>
+</body>
+</html>
